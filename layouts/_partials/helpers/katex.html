@@ -1,26 +1,26 @@
-{{ $katexCSS := resources.Get "node_modules/katex/dist/katex.min.css" | fingerprint}}
-{{ $katexJS := resources.Get "node_modules/katex/dist/katex.min.js" | fingerprint}}
-{{ $katexAutoRenderJS := resources.Get "node_modules/katex/dist/contrib/auto-render.min.js" | fingerprint}}
+{{- $katexCSS := resources.Get "node_modules/katex/dist/katex.min.css" | fingerprint -}}
+{{- $katexJS := resources.Get "node_modules/katex/dist/katex.min.js" | fingerprint -}}
+{{- $katexAutoRenderJS := resources.Get "node_modules/katex/dist/contrib/auto-render.min.js" | fingerprint -}}
 
 <link 
     rel="stylesheet"
-    href="{{ $katexCSS.Permalink }}"
-		integrity="{{ $katexCSS.Data.Integrity }}"
+    href="{{- $katexCSS.Permalink -}}"
+		integrity="{{- $katexCSS.Data.Integrity -}}"
 		crossorigin="anonymous"
     referrerpolicy="no-referrer">
 
 <script
     defer
-    src="{{ $katexJS.Permalink }}"
-		integrity="{{ $katexJS.Data.Integrity }}"
+    src="{{- $katexJS.Permalink -}}"
+		integrity="{{- $katexJS.Data.Integrity -}}"
 		crossorigin="anonymous"
     referrerpolicy="no-referrer"
     type="text/javascript"></script>
 
 <script
     defer
-		src="{{ $katexAutoRenderJS.Permalink }}"
-		integrity="{{ $katexAutoRenderJS.Data.Integrity }}"
+		src="{{- $katexAutoRenderJS.Permalink -}}"
+		integrity="{{- $katexAutoRenderJS.Data.Integrity -}}"
     crossorigin="anonymous"
     referrerpolicy="no-referrer"
     type="text/javascript"></script>

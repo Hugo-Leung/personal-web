@@ -1,13 +1,13 @@
-{{ partial "header" .}}
+{{- partial "header" . -}}
 
-  <h1 id="title"> {{ .Title }}</h1>
-  <p>{{ .Content }}</p>
-  {{ if not $.Params.pagesListSuppressed }}
+  <h1 id="title"> {{- .Title -}}</h1>
+  <p>{{- .Content -}}</p>
+  {{- if not $.Params.pagesListSuppressed -}}
     <ul id="list">
-      {{ range .Pages }}
-        {{ .Render "li" }}
-      {{ end }}
+      {{- range .Pages -}}
+        {{- .Render "li" -}}
+      {{- end -}}
     </ul>
-  {{ end }}
+  {{- end -}}
 
-{{ partialCached "footer" .}}
+{{- partialCached "footer" . -}}

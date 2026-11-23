@@ -4,12 +4,12 @@
 
 <body>
 
-  {{ partialCached "sidebar/sidebar" .}}
+  {{- partialCached "sidebar/sidebar" . -}}
 
   <div class="content-wrapper">
     <div class="page-header">
-      {{ if .Site.Params.breadcrumb }}
-        {{ partial "breadcrumb" .}}
+      {{- if .Site.Params.breadcrumb -}}
+        {{- partial "breadcrumb" . -}}
       {{ end }}
       <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
         <i class="fa-solid fa-moon" aria-hidden="true"></i>

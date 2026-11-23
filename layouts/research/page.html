@@ -1,12 +1,12 @@
-{{ partial "header" .}}
+{{- partial "header" . -}}
 
-<h1>{{ .Title }}</h1>
+<h1>{{- .Title -}}</h1>
 <div class="tags">
-  {{ partial "research/tags" .}}
+  {{- partial "research/tags" . -}}
 </div>
 
-<img class="research-thumbnail" title="{{.Title}}" alt="{{.Title}}" src="/research/{{ .Params.Thumbnail }}" />
+<img class="research-thumbnail" title="{{- .Title -}}" alt="{{- .Title -}}" src="/research/{{- .Params.Thumbnail -}}" />
 
-{{ .Content }}
+{{- .Content -}}
 
-{{ partialCached "footer" .}}
+{{- partialCached "footer" . -}}

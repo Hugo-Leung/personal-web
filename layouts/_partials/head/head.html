@@ -1,7 +1,7 @@
 <head>
-  <title>{{.Title}} - {{ $.Site.Title}}</title>
-  <link rel='canonical' href='{{ .Permalink }}' />
-  {{ partial "head/meta" .}}
+  <title>{{- .Title -}} - {{- $.Site.Title -}}</title>
+  <link rel='canonical' href='{{- .Permalink -}}' />
+  {{- partial "head/meta" . -}}
   <script>
     (function () {
       var theme = localStorage.getItem('personal-web-theme');
@@ -10,13 +10,13 @@
       }
     })();
   </script>
-  {{ partialCached "head/style" .}}
-  {{ partial "opengraph.html" . }}
-  {{ partial "schema.html" . }}
-  {{ partialCached "head/font.html" . }}
+  {{- partialCached "head/style" . -}}
+  {{- partial "opengraph.html" . -}}
+  {{- partial "schema.html" . -}}
+  {{- partialCached "head/font.html" . -}}
 
-  {{ if .Param "math" }}
-	  {{ partialCached "helpers/katex.html" . }}
-  {{ end }} 
-  {{ partialCached "helpers/fontawesome.html" . }}
+  {{- if .Param "math" -}}
+	  {{- partialCached "helpers/katex.html" . -}}
+  {{- end }} 
+  {{- partialCached "helpers/fontawesome.html" . -}}
 </head>

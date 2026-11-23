@@ -1,11 +1,11 @@
-{{ partial "header" .}}
-  {{ .Content }}
+{{- partial "header" . -}}
+  {{- .Content -}}
 <ul id="all-tags", style="margin-top:0;">
-    {{ range $name, $taxonomy := .Site.Taxonomies.tags }}
-        {{ with $.Site.GetPage (printf "/tags/%s" $name) }}
-            <li><a href="{{ .Permalink }}">{{ $name | humanize }}</a></li>
-        {{ end }}
-    {{ end }}
+    {{- range $name, $taxonomy := .Site.Taxonomies.tags -}}
+        {{- with $.Site.GetPage (printf "/tags/%s" $name) -}}
+            <li><a href="{{ .Permalink }}">{{- $name | humanize -}}</a></li>
+        {{- end -}}
+    {{- end -}}
 </ul>
 
-{{ partialCached "footer" .}}
+{{- partialCached "footer" . -}}

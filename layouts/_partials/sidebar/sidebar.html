@@ -6,15 +6,15 @@
           <img src='{{ .Site.Params.sidebar.logo | default "images/edna-west.jpg" | absURL }}' alt="Profile {{ .Site.Title }}" class="rounded-logo">
         </a>
       </div>
-      <h2>{{ .Site.Params.intro.main | default "Welcome, I'm John Doe"  }}</h2>
-      <h3>{{ .Site.Params.intro.sub | default "This is my personal website"  }}</h3>
+      <h2>{{- .Site.Params.intro.main | default "Welcome, I'm John Doe"  -}}</h2>
+      <h3>{{- .Site.Params.intro.sub | default "This is my personal website" -}}</h3>
       <div class="menu">
-        {{ partialCached "sidebar/menu" . }}
-        {{ if .Site.Params.contact.email }}
-          {{ $email := printf "mailto:%s" .Site.Params.contact.email}}
+        {{- partialCached "sidebar/menu" . -}}
+        {{- if .Site.Params.contact.email -}}
+          {{- $email := printf "mailto:%s" .Site.Params.contact.email -}}
           <p>
               <a href="{{ $email }}" target="_blank" rel="external">
-                  {{ .Site.Params.contact.text  }}
+                  {{- .Site.Params.contact.text  -}}
               </a>
           </p>
         {{ end }}
@@ -22,13 +22,13 @@
     </div>
 
     <div class="socials">
-        {{ partialCached "sidebar/social" .}}
+        {{- partialCached "sidebar/social" . -}}
     </div>
   </div>
 </header>
 
 <button class="mobile-header" type="button" aria-label="Toggle navigation" aria-controls="mobile-navigation" aria-expanded="false">
-  <span class="mobile-header-title">{{ .Site.Title }}</span>
+  <span class="mobile-header-title">{{- .Site.Title -}}</span>
   <span class="hamburger" aria-hidden="true">
     <span class="bar"></span>
     <span class="bar"></span>
@@ -42,26 +42,26 @@
       <div class="intro">
         <div class="logo-container">
           <a href="/">
-            <img src='{{ .Site.Params.sidebar.logo | default "images/edna-west.jpg" | absURL }}' alt="Profile {{ .Site.Title }}" class="rounded-logo">
+            <img src='{{ .Site.Params.sidebar.logo | default "images/edna-west.jpg" | absURL }}' alt="Profile {{- .Site.Title -}}" class="rounded-logo">
           </a>
         </div>
-        <h2>{{ .Site.Params.intro.main | default "Welcome, I'm John Doe" | emojify }}</h2>
-        <h3>{{ .Site.Params.intro.sub | default "This is my personal website" | emojify }}</h3>
+        <h2>{{- .Site.Params.intro.main | default "Welcome, I'm John Doe" -}}</h2>
+        <h3>{{- .Site.Params.intro.sub | default "This is my personal website" -}}</h3>
         <div class="menu">
-          {{ partialCached "sidebar/menu" . }}
-          {{ if .Site.Params.contact.email }}
-            {{ $email := printf "mailto:%s" .Site.Params.contact.email}}
+          {{- partialCached "sidebar/menu" . -}}
+          {{- if .Site.Params.contact.email -}}
+            {{- $email := printf "mailto:%s" .Site.Params.contact.email -}}
             <p>
                 <a href="{{ $email }}" target="_blank" rel="external">
-                    {{ .Site.Params.contact.text | emojify }}
+                    {{- .Site.Params.contact.text -}}
                 </a>
             </p>
-          {{ end }}
+          {{- end -}}
         </div>
       </div>
 
       <div class="socials">
-          {{ partialCached "sidebar/social" .}}
+          {{- partialCached "sidebar/social" . -}}
       </div>
     </div>
   </header>

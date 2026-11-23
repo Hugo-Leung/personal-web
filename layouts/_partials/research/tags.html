@@ -1,25 +1,25 @@
-{{ if .Params.tags }}
+{{- if .Params.tags -}}
   <div class="techs portfolio-tags">
-    {{ partial "svg" (dict "iconName" "tag" "size" "18px")}}
+    {{- partial "svg" (dict "iconName" "tag" "size" "18px") -}}
     <span>
-      {{ range $i, $e := .Params.tags }}
+      {{- range $i, $e := .Params.tags -}}
         {{- with $.Site.GetPage "taxonomyTerm" (printf "tags/%s" ( urlize .)) -}}
-          {{- if $i -}}<span>- </span>{{ end }}
-          <a href="{{ .Permalink }}">{{ .Title }}</a>
-        {{ end }}
-      {{ end }}
+          {{- if $i -}}<span> - </span>{{- end -}}
+          <a href="{{ .Permalink }}">{{- .Title -}}</a>
+        {{- end -}}
+      {{- end -}}
     </span>
   </div>
-{{ end }}
+{{- end -}}
 
-{{ if .Params.projectUrl }}
+{{- if .Params.projectUrl -}}
   <div class="portfolio-tags">
-    {{ partial "svg" (dict "iconName" "hyperlink" "size" "18px")}}
-    <a target="_blank" href="{{.Params.projectUrl}}">{{.Params.projectUrl}}</a>
+    {{- partial "svg" (dict "iconName" "hyperlink" "size" "18px") -}}
+    <a target="_blank" href="{{.Params.projectUrl}}">{{- .Params.projectUrl -}}</a>
   </div>
-{{ end }}
+{{- end -}}
 
 <div class="portfolio-tags">
-  {{ partial "svg" (dict "iconName" "calendar" "size" "18px")}}
-  <span>{{ .Params.jobDate }}</span>
+  {{- partial "svg" (dict "iconName" "calendar" "size" "18px") -}}
+  <span>{{- .Params.jobDate -}}</span>
 </div>

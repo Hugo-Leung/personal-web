@@ -1,9 +1,9 @@
-{{ partial "header" .}}
+{{- partial "header" . -}}
 
-<h1>{{ .Title }}</h1>
+<h1>{{- .Title -}}</h1>
 <div class="tags">
-  {{ partial "publications/tags" .}}
+  {{- partial "publications/tags" . -}}
 </div>
-{{ .Content }}
+{{- .Content -}}
 
-{{ partialCached "footer" .}}
+{{- partialCached "footer" . -}}

@@ -1,11 +1,11 @@
-{{ partial "header" .}}
+{{- partial "header" . -}}
 
-  <h1 id="title"> {{ .Title }}</h1>
-  {{ .Content }}
-  {{ range (.Paginate ( (.Pages.ByParam "jobDate").Reverse)).Pages }}
-    {{ partial "publications/item" .}}
-  {{ end }}
+  <h1 id="title"> {{- .Title -}}</h1>
+  {{- .Content -}}
+  {{- range (.Paginate ( (.Pages.ByParam "jobDate").Reverse)).Pages -}}
+    {{- partial "publications/item" . -}}
+  {{- end -}}
 	<div class="pagination-div">
-	{{ partial "pagination.html" . }}
+	{{- partial "pagination.html" . -}}
 	</div>
-{{ partialCached "footer" .}}
+{{- partialCached "footer" . -}}

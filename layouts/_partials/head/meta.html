@@ -2,9 +2,9 @@
   <meta name='viewport' content='width=device-width, initial-scale=1' />
   <meta name='description' content='{{ .Description }}' />
   <meta name='theme-color' content='{{- .Site.Params.accentColor | default "black" -}}' />
-  {{ if .Site.Params.assets.favicon }}
+  {{- if .Site.Params.assets.favicon -}}
     <link rel="shortcut icon" href="{{ .Site.Params.assets.favicon }}" type="image/x-icon" />
     <link rel="icon" href="{{ .Site.Params.assets.favicon }}" type="image/x-icon" />
-  {{ end }}
+  {{- end -}}
 
-  {{ hugo.Generator }}
+  {{- hugo.Generator -}}
