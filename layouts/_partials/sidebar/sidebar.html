@@ -3,7 +3,7 @@
     <div class="intro">
       <div class="logo-container">
         <a href="/">
-          <img src='{{ .Site.Params.sidebar.logo | default "images/edna-west.jpg" | absURL }}' alt="Profile {{ .Site.Title }}" class="rounded-logo">
+          <img src='{{- .Site.Params.sidebar.logo | default "images/edna-west.jpg" | absURL -}}' alt="Profile {{ .Site.Title -}}" class="rounded-logo">
         </a>
       </div>
       <h2>{{- .Site.Params.intro.main | default "Welcome, I'm John Doe"  -}}</h2>
