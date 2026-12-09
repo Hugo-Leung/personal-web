@@ -6,3 +6,9 @@
             </a>
         </p>
 {{- end -}}
+
+{{- with site.GetPage "/search" -}}
+  <form class="menu-search" action="{{- .RelPermalink -}}" method="get" role="search">
+    <input type="search" name="q" placeholder="Search" aria-label="Search this site">
+  </form>
+{{- end -}}

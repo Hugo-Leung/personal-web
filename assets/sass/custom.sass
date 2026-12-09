@@ -4,6 +4,52 @@
 .small
   font-size: $font-size_small
 
+.menu-search
+  display: flex
+  gap: 0.4em
+  margin-top: calc($margin-blocks/3)
+
+  input
+    box-sizing: border-box
+    font: inherit
+    min-width: 0
+    width: 100%
+    max-width: 16rem
+
+.site-search-form
+  label
+    display: block
+    margin-bottom: calc($margin-blocks/4)
+
+.site-search-controls
+  display: flex
+  gap: 0.5em
+
+  input
+    flex: 1
+    min-width: 0
+
+.site-search-page
+  input, button
+    font: inherit
+    padding: 0.4em 0.6em
+
+.search-results
+  margin-top: $margin-blocks
+  padding-left: 1.5em
+
+.search-result
+  margin-bottom: $margin-blocks
+
+  h2
+    margin: 0
+    font-size: $font-size_h3
+
+.search-result-match
+  margin: calc($margin-blocks/4) 0 0
+  text-align: left
+  color: var(--color-text-muted)
+
 .active
   font-weight: 500
 
