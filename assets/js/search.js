@@ -6,6 +6,7 @@ if (searchPage) {
   const status = searchPage.querySelector('[data-search-status]');
   let searchClientPromise;
   let latestSearch = 0;
+  let searchTimer;
   let urlUpdateTimer;
 
   function getSearchClient() {
@@ -69,15 +70,19 @@ if (searchPage) {
         const item = document.createElement('li');
         item.className = 'search-result';
 
+        const card = document.createElement('div');
+        card.className = 'search-result-card';
+
         const title = document.createElement('h2');
         const link = document.createElement('a');
         const pageTitle = result.hierarchy[result.hierarchy.length - 1];
         link.href = result.url;
         link.textContent = pageTitle || result.hits[0]?.title || 'Search result';
         title.append(link);
-        item.append(title);
+        card.append(title);
 
-        result.hits.slice(0, 2).forEach((hit) => appendMatch(item, hit));
+        result.hits.slice(0, 2).forEach((hit) => appendMatch(card, hit));
+        item.append(card);
         resultsList.append(item);
       }
 
@@ -110,6 +115,17 @@ if (searchPage) {
 
   input.value = new URLSearchParams(window.location.search).get('q') || '';
   input.addEventListener('input', () => {
+    window.clearTimeout(searchTimer);
+    searchTimer = window.setTimeout(runSearch, 150);
+    window.clearTimeout(urlUpdateTimer);
+    urlUpdateTimer = window.setTimeout(updateSearchUrl, 500);
+  });
+  input.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+
+    event.preventDefault();
+    input.value = '';
+    window.clearTimeout(searchTimer);
     runSearch();
     window.clearTimeout(urlUpdateTimer);
     urlUpdateTimer = window.setTimeout(updateSearchUrl, 500);
