@@ -10,12 +10,12 @@
     <form class="site-search-form" action="{{- $.RelPermalink -}}" method="get" role="search">
       <label for="site-search-input">Search this site</label>
       <div class="site-search-controls">
-        <input id="site-search-input" type="search" name="q" data-search-client="{{- $client.RelPermalink -}}" autocomplete="off">
+        <input id="site-search-input" type="search" name="q" data-search-client="{{- $client.RelPermalink -}}" aria-controls="search-results" autocomplete="off">
         <button type="submit">Search</button>
       </div>
     </form>
     <p data-search-status role="status" aria-live="polite">Enter a search term to search the site.</p>
-    <ol class="search-results" data-search-results></ol>
+    <ol id="search-results" class="search-results" data-search-results></ol>
   {{- else -}}
     <p>Search is currently unavailable.</p>
   {{- end -}}

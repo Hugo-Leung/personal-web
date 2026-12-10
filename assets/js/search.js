@@ -26,22 +26,14 @@ if (searchPage) {
     return searchClientPromise;
   }
 
-  function appendMatch(item, hit) {
+  function appendMatch(container, hit) {
     const match = document.createElement('p');
     match.className = 'search-result-match';
-
-    const link = document.createElement('a');
-    link.href = hit.url;
-    link.textContent = hit.title || 'Matching section';
-    match.append(link);
-
+    if (hit.title) match.textContent = hit.title;
     if (hit.snippet) {
-      const snippet = document.createElement('span');
-      snippet.textContent = ` — ${hit.snippet}`;
-      match.append(snippet);
+      match.textContent += `${hit.title ? ' — ' : ''}${hit.snippet}`;
     }
-
-    item.append(match);
+    container.append(match);
   }
 
   async function runSearch() {
@@ -69,20 +61,28 @@ if (searchPage) {
       for (const result of results) {
         const item = document.createElement('li');
         item.className = 'search-result';
+        const publicationList = document.createElement('div');
+        publicationList.className = 'publication-list';
+        const pageLink = document.createElement('a');
+        pageLink.href = result.url;
 
         const card = document.createElement('div');
-        card.className = 'search-result-card';
+        card.className = 'publication-container';
+        const overlay = document.createElement('div');
+        overlay.className = 'img-overlay';
+        card.append(overlay);
 
-        const title = document.createElement('h2');
-        const link = document.createElement('a');
+        const title = document.createElement('h4');
+        const titleText = document.createElement('span');
         const pageTitle = result.hierarchy[result.hierarchy.length - 1];
-        link.href = result.url;
-        link.textContent = pageTitle || result.hits[0]?.title || 'Search result';
-        title.append(link);
+        titleText.textContent = pageTitle || result.hits[0]?.title || 'Search result';
+        title.append(titleText);
         card.append(title);
 
         result.hits.slice(0, 2).forEach((hit) => appendMatch(card, hit));
-        item.append(card);
+        pageLink.append(card);
+        publicationList.append(pageLink);
+        item.append(publicationList);
         resultsList.append(item);
       }
 
