@@ -71,11 +71,8 @@ if (searchPage) {
       for (const result of results) {
         const item = document.createElement('li');
         item.className = 'search-result';
-        const publicationList = document.createElement('div');
-        publicationList.className = 'publication-list';
-
         const card = document.createElement('div');
-        card.className = 'publication-container';
+        card.className = 'search-result-card';
 
         const title = document.createElement('h4');
         const titleText = document.createElement('span');
@@ -88,8 +85,7 @@ if (searchPage) {
         card.append(title);
 
         result.hits.slice(0, 2).forEach((hit) => appendMatch(card, hit));
-        publicationList.append(card);
-        item.append(publicationList);
+        item.append(card);
         resultsList.append(item);
       }
 

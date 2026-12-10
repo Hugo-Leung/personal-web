@@ -4,6 +4,7 @@
 .small
   font-size: $font-size_small
 
+// Search layout styles
 .menu-search
   display: flex
   gap: 0.4em
@@ -42,7 +43,25 @@
     font-size: $font-size_h4
 
 #content
-  .publication-list
+  .search-result-card
+    position: relative
+    max-width: $max-width-content
+    margin-bottom: $margin-blocks
+    border-radius: 20px
+    box-shadow: 0 0 5px var(--color-shadow)
+    margin: inherit
+    padding: 10px
+
+    p, h4
+      text-align: left
+      margin-bottom: 0
+      margin-top: 0
+      position: relative
+
+    a, a:hover, a:link, a:active, a:visited, a:focus
+      border-bottom: none
+      color: inherit
+
     .search-match-link, .search-match-link:visited, .search-match-link:link
       color: inherit
       border-bottom: var(--color-border) 1px dashed
@@ -50,6 +69,7 @@
     .search-match-link:hover, .search-match-link:active, .search-match-link:focus
       color: var(--color-accent)
       border-bottom: var(--color-border) 1px dashed
+// End search layout styles
 
 .active
   font-weight: 500
@@ -86,11 +106,13 @@ figure img
     display: block
     margin: auto
 
+// Research layout styles
 .research-thumbnail
   width: 100%
   max-width: $max-width-profile
   margin-left: auto
   margin-right: auto
+// End research layout styles
 
 .published-date, .reading-time
   display: inline-block
@@ -102,6 +124,7 @@ figure img
 .img-caption
   margin-bottom: calc($margin-blocks/6) !important
 
+// Portfolio layout styles
 .portfolio
   img
     max-width: 100%
@@ -140,8 +163,10 @@ figure img
       overflow-wrap: break-word
   .tags
     margin-bottom: calc($margin-blocks/3)
+// End portfolio layout styles
 
 #content
+  // Portfolio list styles
   .portfolio-list
     h2
       margin: 0
@@ -237,6 +262,8 @@ figure img
             position: relative
             left: 0
 
+  // End portfolio list styles
+  // Publication layout styles
   .publication-list
     h2
       margin: 0
@@ -283,6 +310,7 @@ figure img
         .img-overlay
           display: none
 
+// End publication layout styles
 
 .designs, .techs
   display: inline-block
@@ -311,6 +339,7 @@ figure img
 
 
 
+// PDF layout styles
 .pdf-container
   .pdf-fallback
     display: none
@@ -330,4 +359,5 @@ figure img
         display: none
       .pdf-fallback
         display: block
+// End PDF layout styles
  
