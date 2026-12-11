@@ -1,5 +1,8 @@
 {{- partial "header" . -}}
 
+{{- $searchScript := resources.Get "js/search.js" | minify | fingerprint -}}
+<script src="{{- $searchScript.RelPermalink -}}" integrity="{{- $searchScript.Data.Integrity -}}" defer></script>
+
 <section class="site-search-page" data-search-page>
   <h1>{{ .Title }}</h1>
   {{- with site.SearchClient -}}

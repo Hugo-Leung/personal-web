@@ -11,8 +11,6 @@
   {{- end -}}
   {{- $themeScript := resources.Get "js/theme.js" | minify | fingerprint -}}
   <script src="{{- $themeScript.RelPermalink -}}" integrity="{{- $themeScript.Data.Integrity -}}" defer></script>
-  {{- $searchScript := resources.Get "js/search.js" | minify | fingerprint -}}
-  <script src="{{- $searchScript.RelPermalink -}}" integrity="{{- $searchScript.Data.Integrity -}}" defer></script>
   <script type="text/javascript">
     document.querySelector('.mobile-header').addEventListener('click', function (event) {
       var button = event.currentTarget;
