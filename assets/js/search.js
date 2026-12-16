@@ -1,3 +1,35 @@
+// Search behavior settings.
+const SEARCH_CONFIG = Object.freeze({
+  // Maximum number of result pages fetched in each search request.
+  resultsPerPage: 10,
+  // Maximum number of matching excerpts displayed for each result page.
+  matchesPerResult: 2,
+  // Wait this long after typing stops before running a search.
+  inputDebounceMilliseconds: 150,
+  // Wait this long after typing stops before syncing the query to the URL.
+  urlUpdateDebounceMilliseconds: 500,
+  // URL query-string key used to read and store the search term.
+  queryParameter: 'q',
+});
+
+// Search related user-facing messages.
+const SEARCH_MESSAGES = Object.freeze({
+  emptyQuery: 'Enter a search term to search the site.',
+  loading: 'Searching…',
+  noResults: 'No results found.',
+  unavailable: 'Search is temporarily unavailable.',
+  loadMoreError: 'Unable to load more results. Please try again.',
+  fallbackTitle: 'Search result',
+});
+
+// KaTeX delimiters.
+const MATH_DELIMITERS = [
+  { left: '$$', right: '$$', display: true },
+  { left: '\\[', right: '\\]', display: true },
+  { left: '$', right: '$', display: false },
+  { left: '\\(', right: '\\)', display: false },
+];
+
 const searchPage = document.querySelector('[data-search-page]');
 
 if (searchPage && searchPage.querySelector('[data-search-client]')) {
@@ -5,7 +37,6 @@ if (searchPage && searchPage.querySelector('[data-search-client]')) {
   const resultsList = searchPage.querySelector('[data-search-results]');
   const status = searchPage.querySelector('[data-search-status]');
   const loadMoreButton = searchPage.querySelector('[data-search-load-more]');
-  const pageSize = 10;
   let searchClientPromise;
   let latestSearch = 0;
   let nextOffset = 0;
@@ -13,6 +44,7 @@ if (searchPage && searchPage.querySelector('[data-search-client]')) {
   let searchTimer;
   let urlUpdateTimer;
 
+  // Lazily load and initialize the search client once, reusing it for later requests.
   function getSearchClient() {
     if (!searchClientPromise) {
       searchClientPromise = import(input.dataset.searchClient)
@@ -30,6 +62,7 @@ if (searchPage && searchPage.querySelector('[data-search-client]')) {
     return searchClientPromise;
   }
 
+  // Add one matching excerpt, linking its title when available.
   function appendMatch(container, hit) {
     const match = document.createElement('p');
     match.className = 'search-result-match';
@@ -50,6 +83,7 @@ if (searchPage && searchPage.querySelector('[data-search-client]')) {
     container.append(match);
   }
 
+  // Render result pages and their excerpts, then typeset any math in the snippets.
   function appendResults(results) {
     for (const result of results) {
       const hierarchy = Array.isArray(result.hierarchy) ? result.hierarchy : [];
@@ -64,28 +98,33 @@ if (searchPage && searchPage.querySelector('[data-search-client]')) {
       const pageLink = document.createElement('a');
       pageLink.href = result.url;
       const pageTitle = hierarchy[hierarchy.length - 1];
-      titleText.textContent = pageTitle || hits[0]?.title || 'Search result';
+      titleText.textContent =
+        pageTitle || hits[0]?.title || SEARCH_MESSAGES.fallbackTitle;
       pageLink.append(titleText);
       title.append(pageLink);
       card.append(title);
 
-      hits.slice(0, 2).forEach((hit) => appendMatch(card, hit));
+      hits
+        .slice(0, SEARCH_CONFIG.matchesPerResult)
+        .forEach((hit) => appendMatch(card, hit));
       item.append(card);
       resultsList.append(item);
     }
 
     if (typeof window.renderMathInElement === 'function') {
       window.renderMathInElement(resultsList, {
-        delimiters: [
-          { left: '$$', right: '$$', display: true },
-          { left: '\\[', right: '\\]', display: true },
-          { left: '$', right: '$', display: false },
-          { left: '\\(', right: '\\)', display: false },
-        ],
+        delimiters: MATH_DELIMITERS,
       });
     }
   }
 
+  // Format the visible result count with the correct singular or plural label.
+  function formatResultsStatus(count, total) {
+    const pageLabel = total === 1 ? 'page' : 'pages';
+    return `Showing ${count} of ${total} matching ${pageLabel}.`;
+  }
+
+  // Run a fresh search and discard results from older requests that finish later.
   async function runSearch() {
     const query = input.value.trim();
     const searchId = ++latestSearch;
@@ -96,22 +135,22 @@ if (searchPage && searchPage.querySelector('[data-search-client]')) {
     loadMoreButton.disabled = false;
 
     if (!query) {
-      status.textContent = 'Enter a search term to search the site.';
+      status.textContent = SEARCH_MESSAGES.emptyQuery;
       return;
     }
 
-    status.textContent = 'Searching…';
+    status.textContent = SEARCH_MESSAGES.loading;
 
     try {
       const client = await getSearchClient();
       const { results, total } = await client.search(query, {
-        limit: pageSize,
+        limit: SEARCH_CONFIG.resultsPerPage,
         groupByPage: true,
       });
       if (searchId !== latestSearch) return;
 
       if (results.length === 0) {
-        status.textContent = 'No results found.';
+        status.textContent = SEARCH_MESSAGES.noResults;
         return;
       }
 
@@ -119,14 +158,15 @@ if (searchPage && searchPage.querySelector('[data-search-client]')) {
       nextOffset = results.length;
       totalResults = total;
       loadMoreButton.hidden = nextOffset >= totalResults;
-      status.textContent = `Showing ${results.length} of ${total} matching ${total === 1 ? 'page' : 'pages'}.`;
+      status.textContent = formatResultsStatus(results.length, total);
     } catch (error) {
       if (searchId !== latestSearch) return;
       console.error('Unable to search the site.', error);
-      status.textContent = 'Search is temporarily unavailable.';
+      status.textContent = SEARCH_MESSAGES.unavailable;
     }
   }
 
+  // Fetch and append the next result batch for the current search.
   async function loadMoreResults() {
     if (loadMoreButton.disabled || nextOffset >= totalResults) return;
 
@@ -137,7 +177,7 @@ if (searchPage && searchPage.querySelector('[data-search-client]')) {
     try {
       const client = await getSearchClient();
       const { results, total } = await client.search(query, {
-        limit: pageSize,
+        limit: SEARCH_CONFIG.resultsPerPage,
         offset: nextOffset,
         groupByPage: true,
       });
@@ -147,24 +187,26 @@ if (searchPage && searchPage.querySelector('[data-search-client]')) {
       nextOffset += results.length;
       totalResults = total;
       loadMoreButton.hidden = nextOffset >= totalResults;
-      status.textContent = `Showing ${nextOffset} of ${totalResults} matching ${totalResults === 1 ? 'page' : 'pages'}.`;
+      status.textContent = formatResultsStatus(nextOffset, totalResults);
     } catch (error) {
       if (searchId !== latestSearch) return;
       console.error('Unable to load more search results.', error);
-      status.textContent = 'Unable to load more results. Please try again.';
+      status.textContent = SEARCH_MESSAGES.loadMoreError;
     } finally {
       if (searchId === latestSearch) loadMoreButton.disabled = false;
     }
   }
 
+  // Keep the address-bar query in sync without adding a browser history entry.
   function updateSearchUrl() {
     const url = new URL(window.location.href);
     const query = input.value.trim();
-    if (query) url.searchParams.set('q', query);
-    else url.searchParams.delete('q');
+    if (query) url.searchParams.set(SEARCH_CONFIG.queryParameter, query);
+    else url.searchParams.delete(SEARCH_CONFIG.queryParameter);
     window.history.replaceState(null, '', url);
   }
 
+  // Submit immediately rather than waiting for the input debounce.
   input.closest('form').addEventListener('submit', (event) => {
     event.preventDefault();
     window.clearTimeout(searchTimer);
@@ -172,15 +214,20 @@ if (searchPage && searchPage.querySelector('[data-search-client]')) {
     updateSearchUrl();
     runSearch();
   });
+  // Load the next batch when the user requests more results.
   loadMoreButton.addEventListener('click', loadMoreResults);
 
-  input.value = new URLSearchParams(window.location.search).get('q') || '';
+  // Restore a query shared in the URL so it can be searched on page load.
+  input.value =
+    new URLSearchParams(window.location.search).get(SEARCH_CONFIG.queryParameter) || '';
+  // Debounce search and URL updates independently while the user is typing.
   input.addEventListener('input', () => {
     window.clearTimeout(searchTimer);
-    searchTimer = window.setTimeout(runSearch, 150);
+    searchTimer = window.setTimeout(runSearch, SEARCH_CONFIG.inputDebounceMilliseconds);
     window.clearTimeout(urlUpdateTimer);
-    urlUpdateTimer = window.setTimeout(updateSearchUrl, 500);
+    urlUpdateTimer = window.setTimeout(updateSearchUrl, SEARCH_CONFIG.urlUpdateDebounceMilliseconds);
   });
+  // Escape clears the query and immediately refreshes the results.
   input.addEventListener('keydown', (event) => {
     if (event.key !== 'Escape') return;
 
@@ -189,7 +236,7 @@ if (searchPage && searchPage.querySelector('[data-search-client]')) {
     window.clearTimeout(searchTimer);
     runSearch();
     window.clearTimeout(urlUpdateTimer);
-    urlUpdateTimer = window.setTimeout(updateSearchUrl, 500);
+    urlUpdateTimer = window.setTimeout(updateSearchUrl, SEARCH_CONFIG.urlUpdateDebounceMilliseconds);
   });
   if (input.value.trim()) runSearch();
 }
