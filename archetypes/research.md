@@ -2,9 +2,10 @@
 title: 
 description: 
 date: "{{ .Date }}"
-jobDate: 201
-work: []
 tags: []
-thumbnail: 
-projectUrl: 
+params:
+  jobDate: 201
+  work: []
+  thumbnail: 
+  projectUrl: 
 ---

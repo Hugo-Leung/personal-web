@@ -1,0 +1,29 @@
+{{- $src := .src -}}
+{{- $title := .title -}}
+{{- $width := "100%" -}}
+{{- $height := "600px" -}}
+{{- $width = .width | default $width -}}
+{{- $height = .height | default $height -}}
+{{- if not $src -}}
+  {{- errorf "The embed-pdf partial requires a src parameter" -}}
+{{- end -}}
+{{- if not (strings.HasSuffix (lower $src) ".pdf") -}}
+  {{- errorf "The embed-pdf partial src must end in .pdf: %q" $src -}}
+{{- end -}}
+{{- $sourcePath := strings.TrimPrefix "/" $src -}}
+{{- if not (or (os.FileExists $sourcePath) (os.FileExists (printf "static/%s" $sourcePath))) -}}
+  {{- errorf "The embed-pdf partial src does not exist: %q" $src -}}
+{{- end -}}
+{{- $title = $title | default "PDF document" -}}
+{{- if not (strings.FindRE `^[0-9]+(\.[0-9]+)?(px|%|rem|em|vw|vh|cqw|cqh)$` $width) -}}
+  {{- errorf "The embed-pdf partial invalid width: %q" $width -}}
+{{- end -}}
+{{- if not (strings.FindRE `^[0-9]+(\.[0-9]+)?(px|%|rem|em|vw|vh|cqw|cqh)$` $height) -}}
+  {{- errorf "The embed-pdf partial invalid height: %q" $height -}}
+{{- end -}}
+<div class="pdf-container">
+  <embed src="{{ $src }}" type="application/pdf" title="{{ $title }}" role="document" tabindex="0" style="width: {{ $width }}; height: {{ $height }}">
+  <div class="pdf-fallback">
+    <a href="{{ $src }}" class="download-btn" download>Download PDF</a>
+  </div>
+</div>

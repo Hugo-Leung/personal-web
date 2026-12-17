@@ -2,9 +2,14 @@
 title: 
 description: 
 date: "{{ .Date }}"
-jobDate: 201
-work: []
 tags: []
-citation:
-projectUrl: 
+params:
+  jobDate: 201
+  work: []
+  citation:
+  projectUrl: 
+# Optional PDF embed metadata:
+# pdf:
+#   src: "/talks/pdf/file.pdf"
+#   title: "PDF title"
 ---

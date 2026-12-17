@@ -1,38 +1,17 @@
-{{- $src := "" -}}
-{{- $title := "" -}}
-{{- $width := "100%" -}}
-{{- $height := "600px" -}}
+{{- $pdf := dict -}}
 {{- if .IsNamedParams -}}
-  {{- $src = .Get "src" -}}
-  {{- $title = .Get "title" -}}
-  {{- $width = .Get "width" | default $width -}}
-  {{- $height = .Get "height" | default $height -}}
+  {{- $pdf = dict
+    "src" (.Get "src")
+    "title" (.Get "title")
+    "width" (.Get "width")
+    "height" (.Get "height")
+  -}}
 {{- else -}}
-  {{- $src = .Get 0 -}}
-  {{- $title = .Get 1 -}}
-  {{- $width = .Get 2 | default $width -}}
-  {{- $height = .Get 3 | default $height -}}
+  {{- $pdf = dict
+    "src" (.Get 0)
+    "title" (.Get 1)
+    "width" (.Get 2)
+    "height" (.Get 3)
+  -}}
 {{- end -}}
-{{- if not $src -}}
-  {{- errorf "The embed-pdf shortcode requires a src argument" -}}
-{{- end -}}
-{{- if not (strings.HasSuffix (lower $src) ".pdf") -}}
-  {{- errorf "The embed-pdf shortcode src must end in .pdf: %q" $src -}}
-{{- end -}}
-{{- $sourcePath := strings.TrimPrefix "/" $src -}}
-{{- if not (or (os.FileExists $sourcePath) (os.FileExists (printf "static/%s" $sourcePath))) -}}
-  {{- errorf "The embed-pdf shortcode src does not exist: %q" $src -}}
-{{- end -}}
-{{- $title = $title | default "PDF document" -}}
-{{- if not (strings.FindRE `^[0-9]+(\.[0-9]+)?(px|%|rem|em|vw|vh|cqw|cqh)$` $width) -}}
-  {{- errorf "The embed-pdf shortcode invalid width: %q" $width -}}
-{{- end -}}
-{{- if not (strings.FindRE `^[0-9]+(\.[0-9]+)?(px|%|rem|em|vw|vh|cqw|cqh)$` $height) -}}
-  {{- errorf "The embed-pdf shortcode invalid height: %q" $height -}}
-{{- end -}}
-<div class="pdf-container">
-  <embed src="{{ $src }}" type="application/pdf" title="{{ $title }}" role="document" tabindex="0" style="width: {{ $width }}; height: {{ $height }}">
-  <div class="pdf-fallback">
-    <a href="{{ $src }}" class="download-btn" download>Download PDF</a>
-  </div>
-</div>
+{{- partial "embed-pdf" $pdf -}}

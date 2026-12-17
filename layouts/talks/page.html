@@ -6,4 +6,9 @@
 </div>
 {{- .Content -}}
 
+{{- with .Params.pdf -}}
+<h3>Slides</h3>
+  {{- partial "embed-pdf" . -}}
+{{- end -}}
+
 {{- partialCached "footer" . -}}

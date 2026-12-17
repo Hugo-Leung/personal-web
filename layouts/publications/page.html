@@ -6,4 +6,11 @@
 </div>
 {{- .Content -}}
 
+{{- with .Params.pdf -}}
+  {{- partial "embed-pdf" . -}}
+{{- end -}}
+
+{{- with .Params.contributions -}}
+  {{- partial "contribution" . -}}
+{{- end -}}
 {{- partialCached "footer" . -}}

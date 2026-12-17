@@ -2,9 +2,17 @@
 title: 
 description: 
 date: "{{ .Date }}"
-jobDate: 201
-work: []
 tags: []
-citation:
-projectUrl: 
+params:
+  jobDate: "{{ .Date }}"
+  work: []
+  citation:
+  projectUrl:
+# Optional PDF embed metadata:
+# pdf:
+#   src: "/publications/pdf/file.pdf"
+#   title: "PDF title"
+# Optional contributor roles (rendered with the CRediT reference):
+# contributions:
+#   - "Writing – original draft"
 ---
