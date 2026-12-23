@@ -1,0 +1,37 @@
+{{- $currentPage := . -}}
+{{- $work := .Params.work -}}
+{{- $limit := $currentPage.Param "relatedPagesLimit" -}}
+{{- $otherPages := slice -}}
+{{- $orderedPages := slice -}}
+{{- if $work -}}
+  {{- range sort site.RegularPages "Date" "desc" -}}
+    {{- $page := . -}}
+    {{- if and (not ($page.Eq $currentPage)) $page.Params.work -}}
+      {{- if gt (len (intersect $work $page.Params.work)) 0 -}}
+        {{- if (eq $page.Section "research") -}}
+          {{- $orderedPages = $orderedPages | append $page -}}
+        {{- else -}}
+          {{- if lt (len $otherPages) (math.Sub $limit (len $orderedPages)) -}}
+            {{- $otherPages = $otherPages | append $page -}}
+          {{- end -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- if gt $limit (len $orderedPages) -}}
+  {{- $remainingSlots := sub $limit (len $orderedPages) -}}
+  {{- range first $remainingSlots $otherPages -}}
+    {{- $orderedPages = $orderedPages | append . -}}
+  {{- end -}}
+{{- end -}}
+
+{{- with $orderedPages -}}
+  <h2>Related pages</h2>
+  <ul>
+    {{- range . }}
+      <li><a href="{{ .RelPermalink }}">{{- .Title -}}</a></li>
+    {{- end }}
+  </ul>
+{{- end -}}

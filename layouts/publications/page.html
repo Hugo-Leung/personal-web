@@ -13,4 +13,7 @@
 {{- with .Params.contributions -}}
   {{- partial "contribution" . -}}
 {{- end -}}
+
+{{- partial "related-pages.html" . -}}
+
 {{- partialCached "footer" . -}}
